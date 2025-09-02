@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行事曆儀表板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <span class="logo-icon">小π</span>
+        </div>
+        <div class="controls">
+            <button id="add-task-btn" class="primary-btn">＋ 新增任務</button>
+            <button id="show-calendar-btn">📅 查看月曆</button>
+        </div>
+    </header>
+
+    <main class="graph-wrapper">
+        <div class="graph-container" id="graph-container"></div>
+        <div class="axis-label y-axis-label">重要</div>
+        <div class="axis-label x-axis-label">緊急</div>
+    </main>
+
+    <div id="add-task-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-task-modal">&times;</span>
+            <h3>新增任務</h3>
+            <form id="task-form">
+                <input type="text" id="task-title" placeholder="任務標題" required>
+                <textarea id="task-description" placeholder="新增任務描述..."></textarea>
+                <input type="date" id="task-due-date" required>
+                <label for="task-importance">重要性: <span id="importance-value">50</span></label>
+                <input type="range" id="task-importance" min="1" max="100" value="50">
+                
+                <div class="tag-editor">
+                    <label>標籤</label>
+                    <div class="selected-tags-display" id="add-selected-tags"></div>
+                    <div class="tag-options-container">
+                        <div class="predefined-tags" id="add-predefined-tags"></div>
+                        <div class="custom-tag-creator">
+                            <input type="text" id="add-custom-tag-text" placeholder="新增自訂標籤">
+                            <input type="color" id="add-custom-tag-color" value="#888888">
+                            <button type="button" id="add-custom-tag-btn">新增</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">建立任務</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="calendar-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close-btn" id="close-calendar-modal">&times;</span>
+            <div class="calendar-wrapper">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prev-month-btn">&lt;</button>
+                        <h2 id="current-month-year"></h2>
+                        <button id="next-month-btn">&gt;</button>
+                    </div>
+                    <div class="weekdays">
+                        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+                    </div>
+                    <div class="days-grid" id="days-grid"></div>
+                </div>
+                <div id="daily-tasks-view" class="daily-tasks-view">
+                    <h3 id="daily-tasks-title">請選擇一個日期</h3>
+                    <div id="daily-tasks-list" class="daily-tasks-list">
+                        </div>
+                </div>
+                </div>
+        </div>
+    </div>
+
+    <div id="task-details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-details-modal">&times;</span>
+            
+            <div id="details-view">
+                <h3 id="details-title"></h3>
+                <div id="details-tags" class="tags-container"></div>
+                <p><strong>截止日期:</strong> <span id="details-due-date"></span></p>
+                <p><strong>重要性:</strong> <span id="details-importance"></span></p>
+                <div class="description-container">
+                    <strong>描述:</strong>
+                    <p id="details-description"></p>
+                </div>
+                <div class="details-actions">
+                    <button id="edit-task-btn">編輯</button>
+                    <button id="delete-task-btn" class="danger-btn">刪除</button>
+                </div>
+            </div>
+
+            <div id="edit-view" style="display: none;">
+                <h3>編輯任務</h3>
+                <form id="edit-task-form">
+                    <input type="text" id="edit-task-title" required>
+                    <textarea id="edit-task-description"></textarea>
+                    <input type="date" id="edit-task-due-date" required>
+                    <label>重要性: <span id="edit-importance-value">50</span></label>
+                    <input type="range" id="edit-task-importance" min="1" max="100">
+                    
+                    <div class="tag-editor">
+                        <label>標籤</label>
+                        <div class="selected-tags-display" id="edit-selected-tags"></div>
+                        <div class="tag-options-container">
+                            <div class="predefined-tags" id="edit-predefined-tags"></div>
+                            <div class="custom-tag-creator">
+                                <input type="text" id="edit-custom-tag-text" placeholder="新增自訂標籤">
+                                <input type="color" id="edit-custom-tag-color" value="#888888">
+                                <button type="button" id="edit-custom-tag-btn">新增</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit">儲存變更</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="cluster-popup" class="cluster-popup">
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
